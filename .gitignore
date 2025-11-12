@@ -8,9 +8,3 @@ dist/*
 # IDE / Editor folders
 .vscode/
 
-git init
-git add .
-git commit -m "Initial commit - on local"
-git branch -M main
-git remote add origin https://github.com/Eduardohazo/hypex-ssg.git
-git push -u origin main
