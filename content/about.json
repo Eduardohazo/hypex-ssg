@@ -1,0 +1,17 @@
+{
+    "title": "Hypex | About",
+    "body": "Me encanta programar generadores estáticos en mi tiempo libre 😎",
+    "aboutUsSection": {
+        "paragraphOne": "We are a passionate team dedicated to creating top-notch digital solutions. Our goal is to help businesses grow by providing innovative and reliable web and digital marketing services.",
+        "paragraphTwo": "Our team consists of experienced professionals who bring creative ideas and technical expertise to the table, ensuring the success of every project we take on.",
+        "paragraphThree": "Whether you're looking to build a brand-new website, optimize your current online presence, or create compelling marketing campaigns, we've got you covered."
+    },
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.jpg",
+            "./assets/public/images/slide-2.jpg",
+            "./assets/public/images/slide-3.jpg"
+        ]
+    }
+}
+  

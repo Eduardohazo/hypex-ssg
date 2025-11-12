@@ -1,0 +1,97 @@
+{
+    "title": "Hypex Design | Home",
+    "body": "Este sitio fue generado con un generador estático hecho a mano en Node.js ✨",
+    "postsCss": "",
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.jpg",
+            "./assets/public/images/slide-2.jpg",
+            "./assets/public/images/slide-3.jpg"
+        ]
+    },
+    "aboutUsSection": {
+        "paragraphOne": "We are a passionate team dedicated to creating top-notch digital solutions. Our goal is to help businesses grow by providing innovative and reliable web and digital marketing services.",
+        "paragraphTwo": "Our team consists of experienced professionals who bring creative ideas and technical expertise to the table, ensuring the success of every project we take on.",
+        "paragraphThree": "Whether you're looking to build a brand-new website, optimize your current online presence, or create compelling marketing campaigns, we've got you covered."
+    },
+    "services": [
+        {
+          "title": "Business Websites",
+          "bulllets": [
+            "Professional websites tailored for businesses.",
+            "Custom designs that match your brand identity.",
+            "Mobile-responsive and SEO-optimized for better reach.",
+            "Fast loading times to enhance user experience.",
+            "Integrations for smooth customer interactions."
+          ]
+        },
+        {
+          "title": "E-commerce",
+          "bulllets": [
+            "Fully functional e-commerce websites for selling products online.",
+            "Secure payment gateway integrations.",
+            "User-friendly shopping experience with easy navigation.",
+            "Product inventory management and order tracking system.",
+            "Customizable shopping carts and checkout processes."
+          ]
+        },
+        {
+          "title": "Landing Page",
+          "bulllets": [
+            "Optimized landing pages designed to convert visitors.",
+            "Focused content and strong calls-to-action to increase engagement.",
+            "High-performance pages that load quickly on all devices.",
+            "Integration with analytics to track visitor behavior.",
+            "Customizable design options to fit any brand or campaign."
+          ]
+        },
+        {
+          "title": "Portfolio",
+          "bulllets": [
+            "Showcase your work with a professional portfolio website.",
+            "Customizable galleries and layouts to highlight your projects.",
+            "Easy navigation and seamless user experience.",
+            "Mobile-friendly design to display your work on all devices.",
+            "Contact forms and social media integrations to connect with potential clients."
+          ]
+        }
+    ],
+"reviews": [
+    {
+        "name": "SARAH K.",
+        "rating": "★★★★★",
+        "text": "Incredible work! The team delivered our custom website 2 weeks ahead of schedule. Their communication was seamless throughout the project - highly recommend for anyone needing professional web development!"
+    },
+    {
+        "name": "MICHAEL T. AUSTIN",
+        "rating": "★★★★★",
+        "text": "Outstanding expertise! They transformed our vague ideas into a modern, user-friendly e-commerce platform. The developers were always available to explain technical details in simple terms."
+    },
+    {
+        "name": "LISA R.",
+        "rating": "★★★★★",
+        "text": "Saved our mobile app project! When our previous developer disappeared, this company jumped in immediately, fixed critical bugs, and implemented security upgrades we didn't even know we needed."
+    },
+    {
+        "name": "ANTHONY G.",
+        "rating": "★★★★★",
+        "text": "Perfect partner for digital transformation. They rebuilt our legacy system with cutting-edge React architecture and provided thorough staff training. Flawless migration with zero downtime!"
+    },
+    {
+        "name": "NATALIE",
+        "rating": "★★★★★",
+        "text": "10/10 for responsive design! Our new site looks amazing on all devices and loads super fast. The CMS they built for us is so intuitive even our non-tech team can update content easily."
+    },
+    {
+        "name": "DEREK S.",
+        "rating": "★★★★★",
+        "text": "The SEO results speak for themselves - our organic traffic tripled in 3 months! Great combination of technical optimization and content strategy. Will continue using their maintenance package."
+    },
+    {
+        "name": "OLIVIA W.",
+        "rating": "★★★★★",
+        "text": "Exceptional collaboration! They worked closely with our marketing team to create interactive features that increased user engagement by 150%. Their project management system kept everything transparent."
+    }
+]
+}
+  

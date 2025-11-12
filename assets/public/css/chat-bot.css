@@ -1,0 +1,108 @@
+.chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: white;
+  font-size: 30px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  z-index: 1001;
+  filter: grayscale(100%);
+}
+
+.chat-container {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 40vw;
+  height: 60vh;
+  background: white;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  padding: 2rem;
+  /* Animation */
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.chat-container.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.chat-bot__conversation {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  border-bottom: 1px solid #ccc;
+}
+
+.chat-bot__form {
+  display: flex;
+  border-top: 1px solid #ccc;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+.chat-bot__input {
+  border: none;
+  font-size: 16px;
+  outline: none;
+  width: 70%
+}
+
+.chat-bot__button {
+  padding: 10px 0;
+  background: #000000;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 30%;
+}
+
+.chat-bot__button:hover {
+  background: #000000;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 10px;
+  width: 100%;
+  word-wrap: break-word;
+}
+
+.user {
+  width: 100%;
+  background: #d1e7ff;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.bot {
+  width: 100%;
+  background: #e2f0cb;
+  align-self: flex-start;
+  text-align: left;
+}
+
+@media screen and (max-width: 780px) {
+  .chat-container {
+    height: 70vh;
+    left: 5%;
+    width: 90%;
+  }
+}

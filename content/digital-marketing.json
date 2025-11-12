@@ -1,0 +1,17 @@
+{
+    "title": "Hypex Design | Digital Marketing",
+    "body": "Me encanta programar generadores estáticos en mi tiempo libre 😎",
+    "digitalMarketingSection": {
+        "paragraphOne": "We are a results-driven digital marketing team focused on helping businesses increase visibility, engagement, and conversions across all digital platforms.",
+        "paragraphTwo": "With a blend of creativity, data analysis, and strategic thinking, our experts craft customized marketing campaigns that resonate with your target audience and align with your business goals.",
+        "paragraphThree": "From SEO and social media to paid advertising and email marketing, we provide comprehensive solutions to strengthen your brand and drive measurable growth."
+    },
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.jpg",
+            "./assets/public/images/slide-2.jpg",
+            "./assets/public/images/slide-3.jpg"
+        ]
+    }
+}
+  

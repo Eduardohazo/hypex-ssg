@@ -1,0 +1,18 @@
+{
+    "title": "Hypex Design | Web Design",
+    "body": "Me encanta programar generadores estáticos en mi tiempo libre 😎",
+    "postsCss": "",
+    "webDesignSection": {
+        "paragraphOne": "We specialize in crafting visually stunning and user-friendly websites that not only look great but also perform seamlessly across all devices.",
+        "paragraphTwo": "Our web design team blends aesthetics with functionality, ensuring each site we build is optimized for user experience, speed, and conversions.",
+        "paragraphThree": "Whether you need a custom-designed website from scratch or a modern redesign of your existing site, we deliver solutions that reflect your brand and drive real results."
+    },
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.jpg",
+            "./assets/public/images/slide-2.jpg",
+            "./assets/public/images/slide-3.jpg"
+        ]
+    }
+}
+  

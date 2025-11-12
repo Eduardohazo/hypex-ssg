@@ -1,0 +1,62 @@
+{
+    "head": {
+      "charset": "UTF-8",
+      "viewport": "width=device-width, initial-scale=1.0",
+      "styles": "./assets/public/css/styles.css",
+      "chatStyles": "./assets/public/css/chat-bot.css"
+    },
+    "header": {
+      "logoPath": "./assets/public/images/logo.png",
+      "logoHref": "index.html",
+      "nav": [
+        { "name": "Home", "link": "index.html" },
+        { "name": "About", "link": "about.html" },
+        { "name": "Services", 
+          "link": "services.html",     
+          "submenu": [
+            { "name": "Web Design", "link": "web-design.html" },
+            { "name": "Digital Marketing", "link": "digital-marketing.html" },
+            { "name": "Wordpress Site", "link": "wordpress.html" }
+
+          ] 
+        },
+        { "name": "Blogs", "link": "blogs.html" }
+      ],
+      "contactButton": {
+        "name": "Contact Us", "link": "contact.html" 
+      }
+    },
+    "footer": {
+      "footerInfo": {
+        "address": "Circunvalación Oriente 1141 Col. Ciudad Granja",
+        "email": "hypex.ux.ui@gmail.com",
+        "phone": "+521 33 25 93 55 35",
+        "currentYear": "2025",
+        "companyName": "Hypex Design"
+      },
+      "footerLinks": {
+        "social": [
+          { "url": "#", "iconClass": "fab fa-facebook" },
+          { "url": "#", "iconClass": "fab fa-instagram" },
+          { "url": "#", "iconClass": "fab fa-whatsapp" },
+          { "url": "#", "iconClass": "fab fa-twitter" },
+          { "url": "#", "iconClass": "fab fa-linkedin" }
+        ],
+        "quickLinks": [
+          { "href": "#", "text": "Privacy Policy" },
+          { "href": "#", "text": "Terms of Service" },
+          { "href": "#", "text": "FAQs" }
+        ]
+      }
+    },
+    "scripts": {
+      "headerDynamics": "./assets/src/scripts/headerDynamics.js",
+      "burguerMenuScript": "./assets/src/scripts/burguerMenu.js",
+      "smoothScrollScript": "./assets/src/scripts/smoothScroll.js",
+      "servicesDynamics": "./assets/src/scripts/servicesDynamics.js",
+      "reviewsDynamics": "./assets/src/scripts/reviewsDynamics.js",
+      "book": "./assets/src/scripts/book.js",
+      "chatBotScript": "./assets/src/scripts/chatBot.js"
+    }
+}
+  

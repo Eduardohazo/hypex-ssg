@@ -1,0 +1,189 @@
+// base/base.js
+import fs from 'fs';
+
+export function renderPage({ title, body, postsCss }) {
+// Cargar base.json
+const baseData = JSON.parse(fs.readFileSync('./data/base.json', 'utf8'));
+
+// Creating head
+// TODO: Remove tailwind cdn
+const head = `
+<meta charset="${baseData.head.charset}">
+<meta name="viewport" content="${baseData.head.viewport}">
+<title>${title}</title>
+<link rel="stylesheet" href="${baseData.head.styles}">
+<link rel="stylesheet" href="${baseData.head.chatStyles}">
+<link rel="stylesheet" href="${postsCss}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+`;
+
+function renderNav(navItems) {
+  return `
+    <ul class="header__list">
+      ${navItems.map(item => {
+        if (item.submenu && item.submenu.length > 0) {
+          return `
+            <li class="header__item header__item--dropdown">
+              <button class="header__link header__link--dropdown" type="button" id="header-services-dropdown">
+                ${item.name}<i class="header__icon fa-solid fa-chevron-down"></i>
+              </button>
+              <ul class="header__dropdown">
+                ${item.submenu.map(sub => `
+                  <li class="header__dropdown-item"><a href="${sub.link}" class="header__link header__dropdown-link">${sub.name}</a></li>
+                `).join('')}
+              </ul>
+            </li>
+          `;
+        } else {
+          return `
+            <li class="header__item">
+              <a class="header__link" href="${item.link}">${item.name}</a>
+            </li>
+          `;
+        }
+      }).join('')}
+    </ul>
+  `;
+}
+
+const navHtml = renderNav(baseData.header.nav);
+
+// Creating header
+const header = `
+<header id="header" class="header">
+  <div class="header__logo">
+    <a href="${baseData.header.logoHref}">
+      <img class="header__logo-image" src="${baseData.header.logoPath}" alt="Logo" />
+    </a>
+  </div>
+  <nav class="header__nav" id="mainNav">
+    ${navHtml}
+  </nav>
+  <div class="header__actions">
+    <button class="header__button">
+      <a class="header__contact" href="${baseData.header.contactButton.link}">
+        ${baseData.header.contactButton.name}
+      </a>
+    </button>
+  </div>
+  <div class="header__burger" id="burgerBtn">
+    <div class="header__burger-lines">
+      <span class="header__burger-line"></span>
+      <span class="header__burger-line"></span>
+      <span class="header__burger-line"></span>
+    </div>
+  </div>
+
+  <div class="socials" id="socials">
+    <div class="socials__container">
+      <a href="https://www.instagram.com/hypex.dev/" class="socials__a">
+        <i class="socials__i fab fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61580674615142" class="socials__a">
+        <i class="socials__i fab fa-facebook"></i>
+      </a>
+      <a class="socials__a">
+        <i class="socials__i fab fa-whatsapp"></i>
+      </a>
+      <a href="https://x.com/HypexU67894" class="socials__a">
+        <i class="socials__i fab fa-tiktok"></i>
+      </a>
+    </div>
+  </div>
+
+</header>
+
+<button id="chat-toggle" class="chat-toggle">🤖</button>
+
+<div id="chat-container" class="chat-container">
+  <div id="chat-box" class="chat-bot__conversation"></div>
+  <form id="chat-form" class="chat-bot__form">
+    <input class="chat-bot__input" type="text" id="user-input" placeholder="Escribe tu mensaje..." autocomplete="off" required />
+    <button class="chat-bot__button" type="submit" id="send-btn">Enviar</button>
+  </form>
+</div>
+
+`;
+
+// Creating footer
+const footer = `
+<footer id="footer">
+  <div class="footer-container">
+    
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h3 class="footer-heading">Visit Us</h3>
+      <p class="footer-text">${baseData.footer.footerInfo.address}</p>
+      <p class="footer-text">Phone: 
+        <a href="tel:${baseData.footer.footerInfo.phone}" class="footer-link">
+        ${baseData.footer.footerInfo.phone}
+        </a>
+      </p>
+      <p class="footer-text">Email: 
+        <a href="mailto:${baseData.footer.footerInfo.email}" class="footer-link">
+        ${baseData.footer.footerInfo.email}
+        </a>
+      </p>
+    </div>
+    
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h3 class="footer-heading">Quick Links</h3>
+      <ul class="footer-link-list">
+        ${baseData.footer.footerLinks.quickLinks.map(item => `
+           <li>
+             <a class="footer-link" href="${item.link}">${item.text}</a>
+           </li>`).join('')
+        }
+      </ul>
+    </div>
+    
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h3 class="footer-heading">Follow Us</h3>
+      <ul class="footer-social-icons">
+        ${baseData.footer.footerLinks.social.map(item => `
+           <li>
+             <a class="footer-link" href="${item.url}" target="_blank">
+                <i class="${item.iconClass} fa-lg"></i>
+             </a>
+           </li>`).join('')
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    &copy; ${baseData.footer.footerInfo.currentYear} ${baseData.footer.footerInfo.companyName}. All rights reserved.
+  </div>
+</footer>
+`;
+
+// Return full page
+return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  ${head}
+</head>
+<body>
+  ${header}
+
+  <main>
+    ${body}
+  </main>
+
+  ${footer}
+  <script src="${baseData.scripts.headerDynamics}"></script>
+  <script src="${baseData.scripts.burguerMenuScript}"></script>
+  <script src="${baseData.scripts.smoothScrollScript}"></script>
+  <script src="${baseData.scripts.servicesDynamics}"></script>
+  <script src="${baseData.scripts.reviewsDynamics}"></script>
+  <script src="${baseData.scripts.book}"></script>
+  <script src="${baseData.scripts.chatBotScript}"></script>
+</body>
+</html>`;
+}
+
+
