@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-
-let scrollLink = document.getElementById('arrow-services');
+let scrollLink = document.getElementById('arrow-categories');
 
 function smoothScroll(event, targetSelector) {
     event.preventDefault();
@@ -34,7 +33,7 @@ function smoothScroll(event, targetSelector) {
 }
 
 scrollLink.addEventListener('click', (e) => {
-    smoothScroll(e, "#services");
+    smoothScroll(e, "#categories");
 });
 
 });

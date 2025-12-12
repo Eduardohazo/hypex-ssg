@@ -1,7 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
     let lastScrollTop = 0;
     let header = document.getElementById('header');
-    const $headerServicesBtn = document.getElementById('header-services-dropdown');
+    const $headerServicesBtn = document.getElementById('header-categories-dropdown');
+
     const $headerServicesDropDown = document.querySelector('.header__dropdown')
     // Service button arrow Dynamics
     const $servicesIcon = document.querySelector('.header__icon');

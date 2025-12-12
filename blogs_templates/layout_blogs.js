@@ -12,5 +12,5 @@ export default function layoutBlogs() {
       <p><a href="index.html" class="back-link">← Back to home</a></p>
     </div>
 `;
-  return renderPage({ title: pageData.title, body, postsCss: pageData.postsCss });
+  return renderPage({ title: pageData.title, body, postsCss: pageData.postsCss, page: "blogs" });
 }

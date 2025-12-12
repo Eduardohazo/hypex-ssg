@@ -1,17 +1,16 @@
 {
-    "title": "Hypex | About",
-    "body": "Me encanta programar generadores estáticos en mi tiempo libre 😎",
+    "title": "Ember | About",
+    "body": "Step into comfort and style with flip flops made for everyone 😎",
     "aboutUsSection": {
-        "paragraphOne": "We are a passionate team dedicated to creating top-notch digital solutions. Our goal is to help businesses grow by providing innovative and reliable web and digital marketing services.",
-        "paragraphTwo": "Our team consists of experienced professionals who bring creative ideas and technical expertise to the table, ensuring the success of every project we take on.",
-        "paragraphThree": "Whether you're looking to build a brand-new website, optimize your current online presence, or create compelling marketing campaigns, we've got you covered."
+        "paragraphOne": "At Ember, we are passionate about crafting high-quality flip flops that combine comfort, durability, and style. Our mission is to make every step you take feel effortless and enjoyable.",
+        "paragraphTwo": "Our team of designers and footwear experts focus on creating flip flops that not only look great but also provide the support and reliability you need for everyday wear.",
+        "paragraphThree": "Whether you're strolling on the beach, running errands, or relaxing by the pool, Ember Flip Flops are designed to keep your feet happy while complementing your style."
     },
     "slider": {
         "slidesImagesPaths": [
-            "./assets/public/images/slide-1.jpg",
-            "./assets/public/images/slide-2.jpg",
-            "./assets/public/images/slide-3.jpg"
+            "./assets/public/images/slide-1.png",
+            "./assets/public/images/slide-2.png",
+            "./assets/public/images/slide-3.png"
         ]
     }
 }
-  

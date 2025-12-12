@@ -1,0 +1,15 @@
+{
+  "title": "Ember | Kids Flip Flops",
+  "kidsSection": {
+    "paragraphOne": "Our kids’ flip flops are lightweight, safe, and designed for endless hours of play—indoors or outdoors.",
+    "paragraphTwo": "Made with cushioned, non-slip materials, they offer the perfect mix of comfort and protection for active kids.",
+    "paragraphThree": "Bright colors, cute patterns, and durable construction make our kids’ flip flops the perfect choice for fun and everyday wear."
+  },
+  "slider": {
+    "slidesImagesPaths": [
+        "./assets/public/images/slide-1.png",
+        "./assets/public/images/slide-2.png",
+        "./assets/public/images/slide-3.png"
+    ]
+  }
+}

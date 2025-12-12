@@ -1,0 +1,15 @@
+{
+    "title": "Ember | Women Flip Flops",
+    "womanSection": {
+        "paragraphOne": "Our women’s flip flops are designed to combine style, comfort, and durability, perfect for everyday wear or beach days.",
+        "paragraphTwo": "Each pair is crafted with high-quality materials and attention to detail, ensuring a lightweight, supportive, and long-lasting product.",
+        "paragraphThree": "Whether you want casual, vibrant, or elegant designs, our women’s flip flops provide the perfect combination of fashion and comfort for every occasion."
+    },
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.png",
+            "./assets/public/images/slide-2.png",
+            "./assets/public/images/slide-3.png"
+        ]
+    }
+}

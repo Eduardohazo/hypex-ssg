@@ -1,0 +1,16 @@
+{
+    "title": "Ember | Login",
+    "body": "Step into comfort and style with flip flops made for everyone 😎",
+    "aboutUsSection": {
+        "paragraphOne": "At Ember, we are passionate about crafting high-quality flip flops that combine comfort, durability, and style. Our mission is to make every step you take feel effortless and enjoyable.",
+        "paragraphTwo": "Our team of designers and footwear experts focus on creating flip flops that not only look great but also provide the support and reliability you need for everyday wear.",
+        "paragraphThree": "Whether you're strolling on the beach, running errands, or relaxing by the pool, Ember Flip Flops are designed to keep your feet happy while complementing your style."
+    },
+    "slider": {
+        "slidesImagesPaths": [
+            "./assets/public/images/slide-1.png",
+            "./assets/public/images/slide-2.png",
+            "./assets/public/images/slide-3.png"
+        ]
+    }
+}

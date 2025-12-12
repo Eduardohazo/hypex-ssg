@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Services Appears with Scroll-triggered animation 
-  const serviceCards = document.querySelectorAll('.services-grid__service-card');
+  // categories Appears with Scroll-triggered animation 
+  const categoryCards = document.querySelectorAll('.categories-grid__category-card');
 
   const observerOptions = {
     threshold: [0.3, 0.7] // 0 for any part visible, 1 for completely out of view
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, observerOptions);
     
-  serviceCards.forEach(card => {
+  categoryCards.forEach(card => {
     observer.observe(card);
   });
 

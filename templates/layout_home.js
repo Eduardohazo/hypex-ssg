@@ -1,51 +1,63 @@
 // templates/layout-home.js
-import { renderPage } from '../base/base.js';
-import fs from 'fs';
+import { renderPage } from "../base/base.js";
+import fs from "fs";
 
 // Leer los datos de la página desde content/index.json
-const pageData = JSON.parse(fs.readFileSync('./content/index.json', 'utf8'));
+const pageData = JSON.parse(fs.readFileSync("./content/index.json", "utf8"));
 
 export default function layoutHome() {
   // Iterate over reviews in pageData and generate the review cards
-  const reviewsHtml = pageData.reviews.map((review, index) => {
-    return `
-      <div class="reviews-carousel__review${index === 0 ? ' active' : ''}">
-        <p class="reviews-carousel__review-name">${review.name} <span class="reviews-carousel__rating">${review.rating}</span></p>
+  const reviewsHtml = pageData.reviews
+    .map((review, index) => {
+      return `
+      <div class="reviews-carousel__review${index === 0 ? " active" : ""}">
+        <p class="reviews-carousel__review-name">${
+          review.name
+        } <span class="reviews-carousel__rating">${review.rating}</span></p>
         <p class="reviews-carousel__review-text">"${review.text}"</p>
       </div>
     `;
-  }).join('');
+    })
+    .join("");
 
   const body = `
     <section class="hero">
-      <div class="hero__badge">● Crafting Unique Brand Identities</div>
-      <h1 class="hero__title">UX / UI &amp; DEV</h1>
+      <div class="hero__badge">● quality confort trend</div>
+      <h1 class="hero__title">FLIP FLOPS</h1>
       <p class="hero__subtitle">
-        Desarrollamos aplicaciones nativas y aplicaciones web,<br>
-        Diseñamos interfaces ofreciendo una excelente experiencia de usuario.
+        Ember Flip Flops – Lightweight, comfy, and slip-resistant, perfect for everyday wear and effortless summer style.
       </p>
       <div class="hero__buttons">
-        <button class="hero__button">Get Started Now</button>
-        <button class="hero__button">See Projects</button>
+        <button class="hero__button">Shop</button>
+        <button class="hero__button">Our Products</button>
       </div>
       <div class="hero__scroll--one">Scroll down</div>
-      <a href="#services" class="factory__link" id="arrow-services">
+      <a href="#categories" class="factory__link" id="arrow-categories">
             <i class="factory__arrow fas fa-arrow-down"></i>
       </a>
-      <div class="hero__scroll--two">to see projects</div>
+      <div class="hero__scroll--two">to see more</div>
     </section>
 
     <section class="slider">
       <!-- First track -->
       <div class="slider__track">
-        <div class="slider__item"><img src="./assets/public/images/figma_logo.webp" alt="Figma"></div>
-        <div class="slider__item"><img src="./assets/public/images/framer_logo.webp" alt="Framer"></div>
-        <div class="slider__item"><img src="./assets/public/images/node_logo.webp" alt="Node.js"></div>
-        <div class="slider__item"><img src="./assets/public/images/react_logo.webp" alt="React"></div>
-        <div class="slider__item"><img src="./assets/public/images/figma_logo.webp" alt="Figma"></div>
-        <div class="slider__item"><img src="./assets/public/images/framer_logo.webp" alt="Framer"></div>
-        <div class="slider__item"><img src="./assets/public/images/node_logo.webp" alt="Node.js"></div>
-        <div class="slider__item"><img src="./assets/public/images/react_logo.webp" alt="React"></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
+        <div class="slider__item"><img src="./assets/public/images/p1.png" alt=""></div>
       </div>
     </section>
 
@@ -82,116 +94,125 @@ export default function layoutHome() {
     <!-- Big Image Section -->
 
     <div class="big-image-section">
-      <img decoding="auto" width="1200" height="2534" sizes="max(min(100vw - 36px, 1600px), 240px)" srcset="https://framerusercontent.com/images/vn20cRGXefE2iribkWHJiOxpK8.jpg?scale-down-to=2048&amp;width=1200&amp;height=2534 969w,https://framerusercontent.com/images/vn20cRGXefE2iribkWHJiOxpK8.jpg?width=1200&amp;height=2534 1200w" src="https://framerusercontent.com/images/vn20cRGXefE2iribkWHJiOxpK8.jpg?width=1200&amp;height=2534" alt="profile pic" draggable="false" style="display: block; width: 100%; height: 100%; border-radius: inherit; object-position: center center; object-fit: cover;">
+      <img 
+        decoding="auto" 
+        width="1200" 
+        height="2534" 
+        sizes="max(min(100vw - 36px, 1600px), 240px)" 
+        srcset="./assets/public/images/fondo-oficial.png 1200w" 
+        src="./assets/public/images/fondo-oficial.png" 
+        alt="profile pic" 
+        draggable="false" 
+        style="display: block; width: 100%; height: 100%; border-radius: inherit; object-position: center center; object-fit: cover;"
+      >
     </div>
-
 
     <!-- Process Section -->
     <section class="process">
       <div class="process__container">
-
+    
         <!-- Left image section -->
         <div class="process__preview">
-          <img src="./assets/public/images/process_preview.webp" alt="Project preview" class="process__image">
+          <img src="./assets/public/images/paralax-fondo.png" alt="Project preview" class="process__image">
         </div>
-
+    
         <!-- Right content section -->
         <div class="process__content">
-          <span class="process__tag">● Design process</span>
-          <h2 class="process__title">Creative Process.</h2>
+          <span class="process__tag">● Production Process</span>
+          <h2 class="process__title">Flip Flops Creation</h2>
           <p class="process__subtitle">
-            Tres pasos simples: descubrimos tu visión, presentamos la propuesta y arrancamos el proyecto.
+            Three simple steps: select quality materials, assemble with care, and deliver the finished product.
           </p>
-
+    
           <div class="process__actions">
-            <a href="#" class="process__button process__button--primary">Book a Free Call</a>
-            <a href="#" class="process__button process__button--secondary">See Projects</a>
+            <a href="#" class="process__button process__button--primary">Shop Now</a>
+            <a href="#" class="process__button process__button--secondary">See Collection</a>
           </div>
-
+    
           <div class="process__steps">
             <div class="process__step">
               <span class="process__step-number">1</span>
-              <h3 class="process__step-title">Vision in Action</h3>
+              <h3 class="process__step-title">Material Selection</h3>
               <p class="process__step-text">
-                We explore your business, define objectives, and map out the scope of your vision.
+                We carefully choose high-quality rubber, foam, and straps to ensure durability, comfort, and style in every pair of flip flops.
               </p>
             </div>
-
+    
             <div class="process__step">
               <span class="process__step-number">2</span>
-              <h3 class="process__step-title">Proposal Presentation</h3>
+              <h3 class="process__step-title">Assembly & Crafting</h3>
               <p class="process__step-text">
-                Easily submit your design requirements through our online portal, ensuring a seamless process where your vision is understood, refined, and brought to life with precision and creativity.
+                The soles and straps are precision-cut and assembled, combining craftsmanship and modern techniques to create comfortable, long-lasting flip flops.
               </p>
             </div>
-
+    
             <div class="process__step">
               <span class="process__step-number">3</span>
-              <h3 class="process__step-title">Project Delivered</h3>
+              <h3 class="process__step-title">Quality Check & Delivery</h3>
               <p class="process__step-text">
-                As a dedicated freelancer, I ensure your project is completed with precision and delivered
-                within 2–3 days. You can count on fast project turnarounds for quality, long-term vision
-                execution and beyond expectations.
+                Each flip flop undergoes strict quality control to ensure perfect fit, comfort, and finish before being packaged and shipped to our customers.
               </p>
             </div>
           </div>
         </div>
-
+    
       </div>
     </section>
 
 
-    <!-- Our Services -->
-    <section id="services" class="services-section">
-      <div class="services-section__services-container">
-        <h2 class="services-section__services-title">Our Services</h2>
+    
 
-        <div class="services-grid">
+    <!-- Our categories -->
+    <section id="categories" class="categories-section">
+      <div class="categories-section__categories-container">
+        <h2 class="categories-section__categories-title">Our categories</h2>
+
+        <div class="categories-grid">
           <!-- Business Websites -->
-          <div class="services-grid__service-card">
-            <h3>${pageData.services[0].title}</h3>
+          <div class="categories-grid__category-card">
+            <h3>${pageData.categories[0].title}</h3>
             <ul>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[0].bulllets[0]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[0].bulllets[1]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[0].bulllets[2]} reach.</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[0].bulllets[3]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[0].bulllets[4]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[0].bulllets[0]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[0].bulllets[1]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[0].bulllets[2]} reach.</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[0].bulllets[3]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[0].bulllets[4]}</li>
             </ul>
           </div>
 
           <!-- E-Commerce -->
-          <div class="services-grid__service-card">
-            <h3>${pageData.services[1].title}</h3>
+          <div class="categories-grid__category-card">
+            <h3>${pageData.categories[1].title}</h3>
             <ul>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[1].bulllets[0]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[1].bulllets[1]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[1].bulllets[2]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[1].bulllets[3]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[1].bulllets[4]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[1].bulllets[0]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[1].bulllets[1]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[1].bulllets[2]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[1].bulllets[3]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[1].bulllets[4]}</li>
             </ul>
           </div>
 
           <!-- Landing Pages -->
-          <div class="services-grid__service-card">
-            <h3>${pageData.services[2].title}</h3>
+          <div class="categories-grid__category-card">
+            <h3>${pageData.categories[2].title}</h3>
             <ul>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[2].bulllets[0]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[2].bulllets[1]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[2].bulllets[2]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[2].bulllets[3]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[2].bulllets[4]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[2].bulllets[0]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[2].bulllets[1]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[2].bulllets[2]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[2].bulllets[3]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[2].bulllets[4]}</li>
             </ul>
           </div>
 
           <!-- Portfolio -->
-          <div class="services-grid__service-card">
-            <h3>${pageData.services[3].title}</h3>
+          <div class="categories-grid__category-card">
+            <h3>${pageData.categories[3].title}</h3>
             <ul>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[3].bulllets[0]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[3].bulllets[1]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[3].bulllets[2]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[3].bulllets[3]}</li>
-              <li><i class="fas fa-check-circle green"></i>${pageData.services[3].bulllets[4]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[3].bulllets[0]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[3].bulllets[1]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[3].bulllets[2]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[3].bulllets[3]}</li>
+              <li><i class="fas fa-check-circle green"></i>${pageData.categories[3].bulllets[4]}</li>
             </ul>
           </div>
         </div>
@@ -218,23 +239,23 @@ export default function layoutHome() {
     <!-- Form -->
     <div class="layout-wrapper">
         <div class="banner-section">
+            <div class="banner-background"></div>
             <div class="banner-content">
                 <div class="banner-label">
-                    <span class="banner-text">Expert Consultation</span>
+                    <span class="banner-text">Product Inquiry</span>
                 </div>
                 <h2 class="banner-heading">
-                    Strategic Growth <br>
-                    <span>Session</span><br>
-                    <i class="fas fa-rocket ml-4"></i>
+                    Learn More About <br>
+                    <span>Ember Flip Flops</span><br>
                 </h2>
                 <p class="banner-description">
-                    Secure your competitive edge with a 1:1 strategy call featuring our top industry specialists.
+                    Have questions or need assistance? Connect with our team to find your perfect pair of Ember flip flops.
                 </p>
             </div>
         </div>
 
         <div class="form-wrapper">
-            <h2 class="form-title">Schedule Your Call</h2>
+            <h2 class="form-title">Contact Us About Ember Flip Flops</h2>
 
             <!-- Progress Steps -->
             <div class="progress-wrapper">
@@ -252,7 +273,7 @@ export default function layoutHome() {
                 <div class="step" id="step-1">
                     <div class="form-card">
                         <label class="form-label">
-                            <i class="fas fa-calendar-day icon"></i> Choose Your Date
+                            <i class="fas fa-calendar-day icon"></i> Preferred Contact Date
                         </label>
                         <input type="date" id="Date" name="date" class="form-input">
                     </div>
@@ -266,7 +287,7 @@ export default function layoutHome() {
                 <div class="step hidden" id="step-2">
                     <div class="form-card">
                         <label class="form-label">
-                            <i class="fas fa-clock icon"></i> Select Time
+                            <i class="fas fa-clock icon"></i> Preferred Contact Time
                         </label>
                         <input type="time" id="Hour" name="hour" class="form-input">
                     </div>
@@ -283,7 +304,7 @@ export default function layoutHome() {
                 <div class="step hidden" id="step-3">
                     <div class="form-card">
                         <label class="form-label">
-                            <i class="fas fa-user icon"></i> Contact Information
+                            <i class="fas fa-user icon"></i> Your Contact Information
                         </label>
                         <input type="text" id="fullName" name="full_name" class="form-input" placeholder="John Doe">
                         <p class="error-message error-message-hidden" id="error-fullName"><i class="fas fa-exclamation-triangle"></i>Please enter your full name</p>
@@ -303,7 +324,7 @@ export default function layoutHome() {
                 <!-- Step 4 -->
                 <div class="step hidden" id="step-4">
                     <div class="form-card">
-                        <h3 class="summary-title"><i class="fas fa-file-invoice icon"></i> Booking Summary</h3>
+                        <h3 class="summary-title"><i class="fas fa-file-invoice icon"></i> Contact Summary</h3>
                         <div class="summary-content">
                             <div class="summary-item"><span>Name:</span><span id="summary-fullName"></span></div>
                             <div class="summary-item"><span>Date:</span><span id="summary-date"></span></div>
@@ -314,12 +335,16 @@ export default function layoutHome() {
                     </div>
                     <div class="button-group">
                         <button type="button" id="prev4" class="button-secondary"><i class="fas fa-arrow-left"></i>Back</button>
-                        <button id="submitButton" type="submit" class="button-primary">Confirm <i class="fas fa-check-double"></i></button>
+                        <button id="submitButton" type="submit" class="button-primary">Submit Inquiry <i class="fas fa-check-double"></i></button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
 `;
-  return renderPage({ title: pageData.title, body, postsCss: pageData.postsCss });
+  return renderPage({
+    title: pageData.title,
+    body,
+    page: "index"
+  });
 }

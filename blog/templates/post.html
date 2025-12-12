@@ -33,16 +33,16 @@
             </li>
           
             <li class="header__item header__item--dropdown">
-              <button class="header__link header__link--dropdown" type="button" id="header-services-dropdown">
-                Services<i class="header__icon fa-solid fa-chevron-down"></i>
+              <button class="header__link header__link--dropdown" type="button" id="header-categories-dropdown">
+                Categories<i class="header__icon fa-solid fa-chevron-down"></i>
               </button>
               <ul class="header__dropdown">
                 
-                  <li class="header__dropdown-item"><a href="web-design.html" class="header__link header__dropdown-link">Web Design</a></li>
+                  <li class="header__dropdown-item"><a href="women.html" class="header__link header__dropdown-link">Women</a></li>
                 
-                  <li class="header__dropdown-item"><a href="digital-marketing.html" class="header__link header__dropdown-link">Digital Marketing</a></li>
+                  <li class="header__dropdown-item"><a href="men.html" class="header__link header__dropdown-link">Men</a></li>
                 
-                  <li class="header__dropdown-item"><a href="wordpress.html" class="header__link header__dropdown-link">Wordpress Site</a></li>
+                  <li class="header__dropdown-item"><a href="kids.html" class="header__link header__dropdown-link">Kids</a></li>
                 
               </ul>
             </li>
@@ -51,13 +51,22 @@
               <a class="header__link" href="blogs.html">Blogs</a>
             </li>
           
+            <li class="header__item">
+              <a class="header__link" href="contact.html">Contact Us</a>
+            </li>
+          
     </ul>
   
   </nav>
   <div class="header__actions">
     <button class="header__button">
-      <a class="header__contact" href="contact.html">
-        Contact Us
+      <a class="header__contact" href="./login.html">
+        Login
+      </a>
+    </button>
+    <button class="header__button">
+      <a class="header__contact" href="./cart.html">
+        Cart
       </a>
     </button>
   </div>
@@ -88,17 +97,6 @@
 
 </header>
 
-<button id="chat-toggle" class="chat-toggle">🤖</button>
-
-<div id="chat-container" class="chat-container">
-  <div id="chat-box" class="chat-bot__conversation"></div>
-  <form id="chat-form" class="chat-bot__form">
-    <input class="chat-bot__input" type="text" id="user-input" placeholder="Escribe tu mensaje..." autocomplete="off" required />
-    <button class="chat-bot__button" type="submit" id="send-btn">Enviar</button>
-  </form>
-</div>
-
-
 
   <main>
       
@@ -125,8 +123,8 @@
         </a>
       </p>
       <p class="footer-text">Email: 
-        <a href="mailto:hypex.ux.ui@gmail.com" class="footer-link">
-        hypex.ux.ui@gmail.com
+        <a href="mailto:ember.flipflops@gmail.com" class="footer-link">
+        ember.flipflops@gmail.com
         </a>
       </p>
     </div>
@@ -182,18 +180,22 @@
     </div>
   </div>
 
+  
+    <div class="floating-cart" onclick="window.location.href='./cart.html'">
+      <span class="floating-cart__icon">🛒</span>
+      <span class="floating-cart__count" id="floatingCartCount">0</span>
+    </div>
+  
+
   <!-- Copyright -->
   <div class="footer-bottom">
-    &copy; 2025 Hypex Design. All rights reserved.
+    &copy; 2025 Ember | Flip Flops. All rights reserved.
   </div>
 </footer>
 
-  <script src="./assets/src/scripts/headerDynamics.js"></script>
-  <script src="./assets/src/scripts/burguerMenu.js"></script>
-  <script src="./assets/src/scripts/smoothScroll.js"></script>
-  <script src="./assets/src/scripts/servicesDynamics.js"></script>
-  <script src="./assets/src/scripts/reviewsDynamics.js"></script>
-  <script src="./assets/src/scripts/book.js"></script>
-  <script src="./assets/src/scripts/chatBot.js"></script>
+  <script type="module" src="./assets/src/scripts/headerDynamics.js"></script>
+<script type="module" src="./assets/src/scripts/burguerMenu.js"></script>
+<script type="module" src="./assets/src/scripts/smoothScroll.js"></script>
+
 </body>
 </html>

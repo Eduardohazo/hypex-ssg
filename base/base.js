@@ -1,56 +1,147 @@
 // base/base.js
-import fs from 'fs';
+import fs from "fs";
 
-export function renderPage({ title, body, postsCss }) {
-// Cargar base.json
-const baseData = JSON.parse(fs.readFileSync('./data/base.json', 'utf8'));
+export function renderPage({ title, body, page }) {
+  // Cargar base.json
+  const baseData = JSON.parse(fs.readFileSync("./data/base.json", "utf8"));
 
-// Creating head
-// TODO: Remove tailwind cdn
-const head = `
+  let scriptsToLoad = [];
+
+  // Conditionaly render script tags on html pages
+  switch (page) {
+    case "index":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "smoothScroll",
+        "reviewsDynamics",
+        // "chatBotScript",
+        "book",
+        "api",
+      ];
+      break;
+    case "about":
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "api"];
+      break;
+
+    case "women":
+    case "men":
+    case "kids":
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "categoriesDynamics",
+        "renderProductsPerCategory",
+        "cart",
+        "api",
+      ];
+      break;
+
+    case "blogs":
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "api",
+      ];
+      break;
+
+    case "login":
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "login", "cart", "api"];
+      break;
+
+    case "contact":
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "cart"];
+      break;
+
+    case "product":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "product",
+        "cart"
+      ];
+      break;
+
+    case "cart":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart"
+      ];
+      break;
+
+    default:
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "smoothScroll"];
+  }
+
+  let scriptsHTML = "";
+
+  scriptsToLoad.forEach((key) => {
+    const script = baseData.scripts[key];
+    if (script) {
+      scriptsHTML += `<script type="module" src="${script.src}"></script>\n`;
+    }
+  });
+
+  // Creating head
+  // TODO: Remove tailwind cdn
+  const head = `
 <meta charset="${baseData.head.charset}">
 <meta name="viewport" content="${baseData.head.viewport}">
 <title>${title}</title>
 <link rel="stylesheet" href="${baseData.head.styles}">
 <link rel="stylesheet" href="${baseData.head.chatStyles}">
-<link rel="stylesheet" href="${postsCss}">
+<link rel="stylesheet" href="${baseData.head.postsCss}">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 `;
 
-function renderNav(navItems) {
-  return `
+  function renderNav(navItems) {
+    return `
     <ul class="header__list">
-      ${navItems.map(item => {
-        if (item.submenu && item.submenu.length > 0) {
-          return `
+      ${navItems
+        .map((item) => {
+          if (item.submenu && item.submenu.length > 0) {
+            return `
             <li class="header__item header__item--dropdown">
-              <button class="header__link header__link--dropdown" type="button" id="header-services-dropdown">
-                ${item.name}<i class="header__icon fa-solid fa-chevron-down"></i>
+              <button class="header__link header__link--dropdown" type="button" id="header-categories-dropdown">
+                ${
+                  item.name
+                }<i class="header__icon fa-solid fa-chevron-down"></i>
               </button>
               <ul class="header__dropdown">
-                ${item.submenu.map(sub => `
+                ${item.submenu
+                  .map(
+                    (sub) => `
                   <li class="header__dropdown-item"><a href="${sub.link}" class="header__link header__dropdown-link">${sub.name}</a></li>
-                `).join('')}
+                `
+                  )
+                  .join("")}
               </ul>
             </li>
           `;
-        } else {
-          return `
+          } else {
+            return `
             <li class="header__item">
               <a class="header__link" href="${item.link}">${item.name}</a>
             </li>
           `;
-        }
-      }).join('')}
+          }
+        })
+        .join("")}
     </ul>
   `;
-}
+  }
 
-const navHtml = renderNav(baseData.header.nav);
+  const navHtml = renderNav(baseData.header.nav);
 
-// Creating header
-const header = `
+  // Creating header
+  const header = `
 <header id="header" class="header">
   <div class="header__logo">
     <a href="${baseData.header.logoHref}">
@@ -62,8 +153,13 @@ const header = `
   </nav>
   <div class="header__actions">
     <button class="header__button">
-      <a class="header__contact" href="${baseData.header.contactButton.link}">
-        ${baseData.header.contactButton.name}
+      <a class="header__contact" href="./login.html">
+        Login
+      </a>
+    </button>
+    <button class="header__button">
+      <a class="header__contact" href="./cart.html">
+        Cart
       </a>
     </button>
   </div>
@@ -93,8 +189,12 @@ const header = `
   </div>
 
 </header>
+`;
+  // TODO: UP HERE UNDER </header> tag!
 
-<button id="chat-toggle" class="chat-toggle">🤖</button>
+  // TODO: Put this BOT code on the TODO up here!
+  {
+    /* <button id="chat-toggle" class="chat-toggle">🤖</button>
 
 <div id="chat-container" class="chat-container">
   <div id="chat-box" class="chat-bot__conversation"></div>
@@ -102,12 +202,11 @@ const header = `
     <input class="chat-bot__input" type="text" id="user-input" placeholder="Escribe tu mensaje..." autocomplete="off" required />
     <button class="chat-bot__button" type="submit" id="send-btn">Enviar</button>
   </form>
-</div>
+</div> */
+  }
 
-`;
-
-// Creating footer
-const footer = `
+  // Creating footer
+  const footer = `
 <footer id="footer">
   <div class="footer-container">
     
@@ -121,7 +220,9 @@ const footer = `
         </a>
       </p>
       <p class="footer-text">Email: 
-        <a href="mailto:${baseData.footer.footerInfo.email}" class="footer-link">
+        <a href="mailto:${
+          baseData.footer.footerInfo.email
+        }" class="footer-link">
         ${baseData.footer.footerInfo.email}
         </a>
       </p>
@@ -131,11 +232,14 @@ const footer = `
     <div class="footer-links">
       <h3 class="footer-heading">Quick Links</h3>
       <ul class="footer-link-list">
-        ${baseData.footer.footerLinks.quickLinks.map(item => `
+        ${baseData.footer.footerLinks.quickLinks
+          .map(
+            (item) => `
            <li>
              <a class="footer-link" href="${item.link}">${item.text}</a>
-           </li>`).join('')
-        }
+           </li>`
+          )
+          .join("")}
       </ul>
     </div>
     
@@ -143,26 +247,42 @@ const footer = `
     <div class="footer-social">
       <h3 class="footer-heading">Follow Us</h3>
       <ul class="footer-social-icons">
-        ${baseData.footer.footerLinks.social.map(item => `
+        ${baseData.footer.footerLinks.social
+          .map(
+            (item) => `
            <li>
              <a class="footer-link" href="${item.url}" target="_blank">
                 <i class="${item.iconClass} fa-lg"></i>
              </a>
-           </li>`).join('')
-        }
+           </li>`
+          )
+          .join("")}
       </ul>
     </div>
   </div>
 
+  ${
+    page == "index" || page == "about"
+      ? ""
+      : `
+    <div class="floating-cart" onclick="window.location.href='./cart.html'">
+      <span class="floating-cart__icon">🛒</span>
+      <span class="floating-cart__count" id="floatingCartCount">0</span>
+    </div>
+  `
+  }
+
   <!-- Copyright -->
   <div class="footer-bottom">
-    &copy; ${baseData.footer.footerInfo.currentYear} ${baseData.footer.footerInfo.companyName}. All rights reserved.
+    &copy; ${baseData.footer.footerInfo.currentYear} ${
+    baseData.footer.footerInfo.companyName
+  }. All rights reserved.
   </div>
 </footer>
 `;
 
-// Return full page
-return `<!DOCTYPE html>
+  // Return full page
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
   ${head}
@@ -175,15 +295,7 @@ return `<!DOCTYPE html>
   </main>
 
   ${footer}
-  <script src="${baseData.scripts.headerDynamics}"></script>
-  <script src="${baseData.scripts.burguerMenuScript}"></script>
-  <script src="${baseData.scripts.smoothScrollScript}"></script>
-  <script src="${baseData.scripts.servicesDynamics}"></script>
-  <script src="${baseData.scripts.reviewsDynamics}"></script>
-  <script src="${baseData.scripts.book}"></script>
-  <script src="${baseData.scripts.chatBotScript}"></script>
+  ${scriptsHTML}
 </body>
 </html>`;
 }
-
-

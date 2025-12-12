@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 for (const [key, value] of formData.entries()) {
                     data[key] = value;
                 }
-            
+                // TODO: Change to api js file
                 fetch('https://formsubmit.co/ajax/eduardo.gonzalez.dev@gmail.com', {
                     method: 'POST',
                     headers: { 

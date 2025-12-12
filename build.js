@@ -8,12 +8,14 @@ import { fileURLToPath } from 'url';
 import layoutHome from './templates/layout_home.js';
 import layoutAbout from './templates/layout_about.js';
 import layoutContact from './templates/layout_contact.js';
-import layoutPriceQuoter from './templates/layout_price_quoter.js';
 import layoutBlogs from './blogs_templates/layout_blogs.js';
 import layoutPosts from './blogs_templates/layout_post.js';
-import layoutWebDesign from './templates/layout_web_design.js';
-import layoutDigitalMarketing from './templates/layout_digital_marketing.js';
-import layoutWordpress from './templates/layout_wordpress.js';
+import layoutWomen from './templates/layout_women.js';
+import layoutMen from './templates/layout_men.js';
+import layoutKids from './templates/layout_kids.js';
+import layoutLogin from './templates/layout_login.js';
+import layoutCart from './templates/layout_cart.js';
+import layoutProduct from './templates/layout_product.js';
 
 
 // Resolve __dirname in ES modules
@@ -30,11 +32,13 @@ function buildStaticPages() {
   fs.writeFileSync(path.join(distDir, 'index.html'), layoutHome());
   fs.writeFileSync(path.join(distDir, 'about.html'), layoutAbout());
   fs.writeFileSync(path.join(distDir, 'contact.html'), layoutContact());
-  fs.writeFileSync(path.join(distDir, 'price-quoter.html'), layoutPriceQuoter());
-  fs.writeFileSync(path.join(distDir, 'web-design.html'), layoutWebDesign());
-  fs.writeFileSync(path.join(distDir, 'wordpress.html'), layoutWordpress());
-  fs.writeFileSync(path.join(distDir, 'digital-marketing.html'), layoutDigitalMarketing());
-  console.log('✅ Static pages built.');
+  fs.writeFileSync(path.join(distDir, 'women.html'), layoutWomen());
+  fs.writeFileSync(path.join(distDir, 'kids.html'), layoutKids());
+  fs.writeFileSync(path.join(distDir, 'men.html'), layoutMen());
+  fs.writeFileSync(path.join(distDir, 'login.html'), layoutLogin());
+  fs.writeFileSync(path.join(distDir, 'cart.html'), layoutCart());
+  fs.writeFileSync(path.join(distDir, 'product.html'), layoutProduct());
+  console.log('Static pages built successfully!');
 }
 
 // Main async function
@@ -92,9 +96,9 @@ async function buildBlog() {
     const indexHtml = indexTemplate.replace('{{posts}}', postsList);
     await fsPromises.writeFile(path.join(distDir, 'blogs.html'), indexHtml);
 
-    console.log('✅ Blog built successfully!');
+    console.log('Blog built successfully!');
   } catch (err) {
-    console.error('❌ Blog build failed:', err);
+    console.error('Blog build failed:', err);
   }
 }
 
