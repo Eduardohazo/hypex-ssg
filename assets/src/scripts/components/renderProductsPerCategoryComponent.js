@@ -6,7 +6,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
 
   const counter = document.getElementById("floatingCartCount");
 
-  // ---------- helpers ----------
+  // Helpers 
 
   function detectPage() {
     if (root.querySelector("#womenProducts")) return "women";
@@ -20,7 +20,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
     counter.textContent = cart.reduce((s, i) => s + i.qty, 0);
   }
 
-  // ---------- render ----------
+  // Render 
 
   async function renderProducts(list, targetId) {
     console.log('Porducts per category form server: ', list);
@@ -30,6 +30,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
     const fragment = document.createDocumentFragment();
 
     list.forEach((p) => {
+      console.log(p.id_product);
       const div = document.createElement("div");
       div.className = "products__item";
       div.dataset.productId = p.id_product;
@@ -58,7 +59,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
     container.appendChild(fragment);
   }
 
-  // ---------- events ----------
+  // Events 
 
   function handleClick(e) {
     const actionEl = e.target.closest("[data-action]");
@@ -82,12 +83,12 @@ function RenderProductsPerCategoryComponent({ store, root }) {
         break;
 
       case "select":
-        localStorage.setItem("selectedProductId", JSON.stringify(+id));
+        localStorage.setItem("selectedProductId", id.toString());
         break;
     }
   }
 
-  // ---------- init ----------
+  // Init 
   async function init() {
     const page = detectPage();
     if (!page) return;
@@ -106,7 +107,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
     }
   }
 
-  // ---------- wiring ----------
+  // Wiring 
 
   root.addEventListener("click", handleClick);
   store.on("cartChanged", updateCounter);
@@ -114,7 +115,7 @@ function RenderProductsPerCategoryComponent({ store, root }) {
   updateCounter(store.getState());
   init();
 
-  // ---------- cleanup ----------
+  // Cleanup 
 
   return () => {
     root.removeEventListener("click", handleClick);
