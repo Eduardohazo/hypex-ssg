@@ -14,5 +14,5 @@ export default function layoutBlogs() {
     </div>
   </div>
 `;
-  return renderPage({ title: pageData.title, body, postsCss: pageData.postsCss });
+  return renderPage({ title: pageData.title, body, postsCss: pageData.postsCss, page: "post" });
 }

@@ -6,7 +6,7 @@ const pageData = JSON.parse(fs.readFileSync('./content/cart.json', 'utf8'));
 
 export default function layoutCart() {
   const body = `
-    <div class="cart-wrapper">
+    <div class="cart-wrapper" id="cart-wrapper">
     <section class="cart">
       <div class="cart__container">
         <h1 class="cart__title">Your Cart</h1>

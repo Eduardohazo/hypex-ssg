@@ -35,7 +35,7 @@ export default function layoutWoman() {
       </div>
     </div>
 
-    <section class="products-section">
+    <section class="products-section" id="products-section-women">
         <h2>Women</h2>
         <div class="products" id="womenProducts"></div>
     </section>

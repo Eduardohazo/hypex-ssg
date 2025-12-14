@@ -56,6 +56,9 @@
       "smoothScroll": { "src": "./assets/src/scripts/smoothScroll.js" },
       "categoriesDynamics": { "src": "./assets/src/scripts/categoriesDynamics.js" },
       "reviewsDynamics": { "src": "./assets/src/scripts/reviewsDynamics.js" },
+      "blogs": { "src": "./assets/src/scripts/blogs.js" },
+      "posts": { "src": "./assets/src/scripts/posts.js" },
+      "contactUs": { "src": "./assets/src/scripts/contactUs.js" },
       "book": { "src": "./assets/src/scripts/book.js" },
       "chatBot": { "src": "./assets/src/scripts/chatBot.js" },
       "cart": { "src": "./assets/src/scripts/cart.js" },
@@ -64,6 +67,5 @@
       "login": { "src": "./assets/src/scripts/login.js" },
       "api": { "src": "./assets/src/scripts/api/api.js" }
     }
-
 }
   

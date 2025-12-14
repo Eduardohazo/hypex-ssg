@@ -21,6 +21,7 @@ export function renderPage({ title, body, page }) {
         "api",
       ];
       break;
+
     case "about":
       scriptsToLoad = ["headerDynamics", "burguerMenu", "api"];
       break;
@@ -33,15 +34,6 @@ export function renderPage({ title, body, page }) {
         "burguerMenu",
         "categoriesDynamics",
         "renderProductsPerCategory",
-        "cart",
-        "api",
-      ];
-      break;
-
-    case "blogs":
-      scriptsToLoad = [
-        "headerDynamics",
-        "burguerMenu",
         "api",
       ];
       break;
@@ -51,7 +43,7 @@ export function renderPage({ title, body, page }) {
       break;
 
     case "contact":
-      scriptsToLoad = ["headerDynamics", "burguerMenu", "cart"];
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "contactUs"];
       break;
 
     case "product":
@@ -60,8 +52,8 @@ export function renderPage({ title, body, page }) {
         "categoriesDynamics",
         "burguerMenu",
         "api",
+        "cart",
         "product",
-        "cart"
       ];
       break;
 
@@ -72,6 +64,26 @@ export function renderPage({ title, body, page }) {
         "burguerMenu",
         "api",
         "cart"
+      ];
+      break;
+    
+    case "blogs":
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "blogs",
+        "cart",
+        "api",
+      ];
+      break;
+
+    case "post":
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "posts",
+        "cart",
+        "api",
       ];
       break;
 
@@ -295,6 +307,7 @@ export function renderPage({ title, body, page }) {
   </main>
 
   ${footer}
+  <script src="./assets/src/scripts/stores/cartStore.js"></script>
   ${scriptsHTML}
 </body>
 </html>`;
