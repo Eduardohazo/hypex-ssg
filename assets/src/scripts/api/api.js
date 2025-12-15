@@ -3,27 +3,23 @@ import { isValidProduct } from "../validators/productValidator.js";
 // Get all products
 export async function getProductsFromServer() {
   try {
-    const res = await fetch("http://localhost:3000/api/product/get-all-products");
+    const res = await fetch(
+      "http://localhost:3000/api/product/get-all-products"
+    );
+
+    // Validate response status
+    if (!res.ok) {
+      throw new Error(`HTTP error ${res.status}`);
+    }
+
+    // Validate status code 200
+    if (res.status != 200) {
+      throw new Error(`Error: ${res.status}`);
+    }
+    
     const data = await res.json();
 
-    if (!Array.isArray(data)) {
-      console.error("API error: expected array of products");
-      return [];
-    }
-
-    const valid = [];
-    const invalid = [];
-
-    for (const p of data) {
-      if (isValidProduct(p)) valid.push(p);
-      else invalid.push(p);
-    }
-
-    if (invalid.length > 0) {
-      console.warn("⚠ Invalid products removed:", invalid);
-    }
-
-    return valid;
+    return data;
   } catch (err) {
     console.error("Error fetching products", err);
     return [];
@@ -32,13 +28,27 @@ export async function getProductsFromServer() {
 
 // Get product by id
 export async function getProduct(id) {
-  // console.log(id);
   try {
-    const res = await fetch(`http://localhost:3000/api/product/get-product/${id}`, {
-      method: "GET",
-    });
+    const res = await fetch(
+      `http://localhost:3000/api/product/get-product/${id}`,
+      {
+        method: "GET",
+      }
+    );
 
-    return await res.json();
+    // Validate response status
+    if (!res.ok) {
+      throw new Error(`HTTP error ${res.status}`);
+    }
+
+    // Validate status code 200
+    if (res.status != 200) {
+      throw new Error(`Error: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    return data;
   } catch (err) {
     console.error("Error fetching product", err);
     return null;
@@ -65,7 +75,6 @@ export async function login(email, password) {
       success: false,
       error: "Credenciales incorrectas",
     };
-
   } catch (err) {
     console.error(err);
     return {

@@ -1,3 +1,7 @@
+import { getProduct } from "../api/api.js";
+import { isValidProduct } from "../validators/productValidator.js";
+
+
 class CartStore {
   // 1. INCLUIRLO
 
@@ -14,6 +18,23 @@ class CartStore {
   load() {
     const data = localStorage.getItem("cart");
     return data ? JSON.parse(data) : [];
+  }
+
+  // Storing state on Store from Local Storage
+  async loadProduct(itemId) {
+    const product = await getProduct(itemId);
+
+    // Data Validation
+    if (typeof product !== "object") {
+      console.error("API error: expected array of products");
+      return {};
+    }
+
+    if (!isValidProduct(product)) {
+      console.warn("⚠ Invalid products removed:", product);
+    }
+
+    return product;
   }
 
   // Storing state on Local Storage
@@ -92,10 +113,4 @@ class CartStore {
 }
 
 const cartStore = new CartStore();
-window.cartStore = cartStore;
-
-
-
-
-
-
+export default cartStore;

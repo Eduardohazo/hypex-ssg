@@ -1,3 +1,6 @@
+import cartStore from "./stores/cartStore.js";
+
+
 document.addEventListener("DOMContentLoaded", function () {
   const counter = document.getElementById("floatingCartCount");
 
@@ -14,6 +17,6 @@ document.addEventListener("DOMContentLoaded", function () {
     window.login(email, password);
   });
 
-  window.cartStore.on("cartChanged", updateCounter);
-  window.cartStore.emit("cartChanged");
+  cartStore.on("cartChanged", updateCounter);
+  cartStore.emit("cartChanged");
 });

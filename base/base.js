@@ -1,6 +1,7 @@
 // base/base.js
 import fs from "fs";
 
+
 export function renderPage({ title, body, page }) {
   // Cargar base.json
   const baseData = JSON.parse(fs.readFileSync("./data/base.json", "utf8"));
@@ -307,7 +308,6 @@ export function renderPage({ title, body, page }) {
   </main>
 
   ${footer}
-  <script src="./assets/src/scripts/stores/cartStore.js"></script>
   ${scriptsHTML}
 </body>
 </html>`;

@@ -1,17 +1,18 @@
-import { getProduct } from "../api/api.js";
+import cartStore from "../stores/cartStore.js";
 
 const CartComponent = (function () {
   const Constructor = function (options) {
     this.el = document.querySelector(options.el);
     this.data = options.data || {};
     this.template = options.template;
-    this.store = options.store || window.cartStore;
+    this.store = cartStore;
   };
 
   // Render UI
   Constructor.prototype.render = function () {
     if (!this.el) return;
     this.el.innerHTML = this.template;
+    // Mount and clean
     this.mount();
   };
 
@@ -29,8 +30,8 @@ const CartComponent = (function () {
       counter.textContent = cart.reduce((s, i) => s + i.qty, 0);
     }
 
+    // Events
     function handleClick(e) {
-
       const btn = e.target.closest("button");
       if (!btn) return;
 
@@ -41,41 +42,47 @@ const CartComponent = (function () {
     }
 
     async function renderCart(cart) {
-      const fragment = document.createDocumentFragment();
-      let total = 0;
+      try {
+        const fragment = document.createDocumentFragment();
+        let total = 0;
 
-      for (const item of cart) {
-        const product = await getProduct(item.id);
+        for (const item of cart) {
 
-        const div = document.createElement("div");
-        div.innerHTML = `
-      <p>${product.title}</p>
-      <p>$${product.price}</p>
-      <p>${item.qty}</p>
-      <button data-action="remove" data-id="${item.id}">−</button>
-      <button data-action="add" data-id="${item.id}">+</button>
-    `;
+          const itemId = item.id;
+          const product = await cartStore.loadProduct(itemId);
 
-        fragment.appendChild(div);
-        total += product.price * item.qty;
-      }
+          const div = document.createElement("div");
+          div.innerHTML = `
+            <p>${product.title}</p>
+            <p>$${product.price}</p>
+            <p>${item.qty}</p>
+            <button data-action="remove" data-id="${item.id}">−</button>
+            <button data-action="add" data-id="${item.id}">+</button>
+          `;
 
-      cartList.innerHTML = "";
-      cartList.appendChild(fragment);
+          fragment.appendChild(div);
+          total += product.price * item.qty;
+        }
 
-      cartTotal.textContent = "$" + total;
-      updateCounter(cart);
+        cartList.innerHTML = "";
+        cartList.appendChild(fragment);
+
+        cartTotal.textContent = "$" + total;
+      } catch (err) {}
     }
 
     // Event delegation (una sola vez)
     root.addEventListener("click", handleClick);
 
     // Subscribe
-    this.store.on("cartChanged", renderCart);
+    cartStore.on("cartChanged", renderCart);
+    cartStore.on("cartChanged", updateCounter);
 
-    // Initial render
-    renderCart(this.store.getState());
+    // Initial render updates
+    renderCart(cartStore.getState());
+    updateCounter(cartStore.getState());
 
+    // Cleanup function to use optionaly
     return () => {
       root.removeEventListener("click", handleClick);
     };

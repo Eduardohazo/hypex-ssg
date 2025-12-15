@@ -4,17 +4,18 @@ document.addEventListener("DOMContentLoaded", () => {
   let root;
 
   if (document.querySelector("#womenProducts")) {
-    root = document.getElementById("products-section-women");
+    root = document.getElementById("womenProducts");
   }
   if (document.querySelector("#menProducts")) {
-    root = document.getElementById("products-section-men");
+    root = document.getElementById("menProducts");
   }
   if (document.querySelector("#kidsProducts")) {
-    root = document.getElementById("products-section-kids");
+    root = document.getElementById("kidsProducts");
   }
 
   new RenderProductsPerCategoryComponent({
-    store: window.cartStore,
-    root,
-  });
+    el: root,
+    data: {},
+    template: ``
+  }).render();
 });

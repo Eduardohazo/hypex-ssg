@@ -3,14 +3,14 @@ export function isValidProduct(p) {
 
   // Required fields & types
   const requiredChecks = {
-    id_product: "number",
+    id_product: "string",
     title: "string",
     description: "string",
     price: "number",
     stock: "number",
     size: "number",
-    id_model: "number",
-    id_color: "number",
+    id_model: "string",
+    id_color: "string",
     category: "string",
     image: "string",
   };

@@ -1,11 +1,11 @@
-import { getProduct } from "../api/api.js";
+import productStore  from "../stores/productStore.js";
+import cartStore from "../stores/cartStore.js";
 
 const ProductComponent = (function () {
   const Constructor = function (options) {
     this.el = document.querySelector(options.el);
     this.data = options.data || {};
     this.template = options.template;
-    this.store = options.store || window.cartStore;
   };
 
   // Render UI
@@ -26,13 +26,22 @@ const ProductComponent = (function () {
     const imgEl = root.querySelector(".product__image");
     const addBtnEl = root.querySelector(".product__add-to-cart");
     const counter = document.getElementById("floatingCartCount");
-
     const productId = localStorage.getItem("selectedProductId");
 
     const updateCounter = (cart) => {
       if (!counter) return;
       counter.textContent = cart.reduce((s, i) => s + i.qty, 0);
     };
+
+    // Events
+    function handleClick(e) {
+      if (addBtnEl != e.target) return;
+
+      cartStore.dispatch({
+        type: "ADD_TO_CART",
+        payload: { id_product: productId },
+      });
+    }
 
     const renderProduct = (product) => {
       titleEl.textContent = product.title;
@@ -41,21 +50,35 @@ const ProductComponent = (function () {
       imgEl.src = product.image || "/images/default-product.jpg";
     };
 
-    addBtnEl.addEventListener("click", () => {
-      this.store.dispatch({
-        type: "ADD_TO_CART",
-        payload: { id_product: productId },
-      });
-    });
+    // Event delegation (una sola vez)
+    root.addEventListener("click", handleClick);
 
-    this.store.on("cartChanged", updateCounter);
-    updateCounter(this.store.getState());
-
+    // Subscribe
+    cartStore.on("cartChanged", updateCounter);
+    // const category = await renderProductsPerCategoryStore.load(page);
+    // await renderProducts(category);
+    // Initial render updates
     (async () => {
-      if (!productId) return;
-      const product = await getProduct(productId);
-      renderProduct(product);
+      try {
+        const productId = localStorage.getItem("selectedProductId");
+        if (!productId) return;
+        const product = await productStore.load(productId);
+        renderProduct(product);
+      } catch (err) {
+        console.error(err);
+        const container = document.querySelector(`.product__container`);
+        if (container) {
+          container.innerHTML = "<p>Failed to load product.</p>";
+        }
+      }
     })();
+
+    updateCounter(cartStore.getState());
+
+    // Cleanup function
+    return () => {
+      root.removeEventListener("click", handleClick);
+    };
   };
 
   return Constructor;
