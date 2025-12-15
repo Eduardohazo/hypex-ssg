@@ -10,7 +10,7 @@ export default function layoutCart() {
   `;
 
   return renderPage({
-    title: "Cart | " + pageData.title,
+    title: pageData.title,
     body,
     page: "cart"
   });

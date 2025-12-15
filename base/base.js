@@ -67,6 +67,17 @@ export function renderPage({ title, body, page }) {
         "cart"
       ];
       break;
+
+    case "order":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart",
+        "order"
+      ];
+      break;
     
     case "blogs":
       scriptsToLoad = [

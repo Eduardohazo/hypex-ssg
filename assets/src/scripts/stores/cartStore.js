@@ -3,8 +3,6 @@ import { isValidProduct } from "../validators/productValidator.js";
 
 
 class CartStore {
-  // 1. INCLUIRLO
-
   constructor() {
     this.cart = this.load();
 
@@ -26,7 +24,7 @@ class CartStore {
 
     // Data Validation
     if (typeof product !== "object") {
-      console.error("API error: expected array of products");
+      console.error("API error: expected an object");
       return {};
     }
 

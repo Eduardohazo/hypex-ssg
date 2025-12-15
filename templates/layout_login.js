@@ -21,5 +21,5 @@ export default function layoutLogin() {
     </section>
   `;
 
-  return renderPage({ title: "Login | " + pageData.title, body, page: "login" });
+  return renderPage({ title: pageData.title, body, page: "login" });
 }

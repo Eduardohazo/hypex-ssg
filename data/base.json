@@ -1,71 +1,77 @@
 {
-    "head": {
-      "charset": "UTF-8",
-      "viewport": "width=device-width, initial-scale=1.0",
-      "styles": "./assets/public/css/styles.css",
-      "postsCss": "./assets/public/css/posts_css/posts.css",
-      "chatStyles": "./assets/public/css/chat-bot.css"
-    },
-    "header": {
-      "logoPath": "./assets/public/images/logo.png",
-      "logoHref": "index.html",
-      "nav": [
-        { "name": "Home", "link": "index.html" },
-        { "name": "About", "link": "about.html" },
-        { "name": "Categories", 
-          "link": "categories.html",     
-          "submenu": [
-            { "name": "Women", "link": "women.html" },
-            { "name": "Men", "link": "men.html" },
-            { "name": "Kids", "link": "kids.html" }
-          ] 
-        },
-        { "name": "Blogs", "link": "blogs.html" },
-        { "name": "Contact Us", "link": "contact.html" }
-      ],
-      "contactButton": {
-        "name": "Contact Us", "link": "contact.html" 
-      }
-    },
-    "footer": {
-      "footerInfo": {
-        "address": "Circunvalación Oriente 1141 Col. Ciudad Granja",
-        "email": "ember.flipflops@gmail.com",
-        "phone": "+521 33 25 93 55 35",
-        "currentYear": "2025",
-        "companyName": "Ember | Flip Flops"
-      },
-      "footerLinks": {
-        "social": [
-          { "url": "#", "iconClass": "fab fa-facebook" },
-          { "url": "#", "iconClass": "fab fa-instagram" },
-          { "url": "#", "iconClass": "fab fa-whatsapp" },
-          { "url": "#", "iconClass": "fab fa-twitter" },
-          { "url": "#", "iconClass": "fab fa-linkedin" }
-        ],
-        "quickLinks": [
-          { "href": "#", "text": "Privacy Policy" },
-          { "href": "#", "text": "Terms of Service" },
-          { "href": "#", "text": "FAQs" }
+  "head": {
+    "charset": "UTF-8",
+    "viewport": "width=device-width, initial-scale=1.0",
+    "styles": "./assets/public/css/styles.css",
+    "postsCss": "./assets/public/css/posts_css/posts.css",
+    "chatStyles": "./assets/public/css/chat-bot.css"
+  },
+  "header": {
+    "logoPath": "./assets/public/images/logo.png",
+    "logoHref": "index.html",
+    "nav": [
+      { "name": "Home", "link": "index.html" },
+      { "name": "About", "link": "about.html" },
+      {
+        "name": "Categories",
+        "link": "categories.html",
+        "submenu": [
+          { "name": "Women", "link": "women.html" },
+          { "name": "Men", "link": "men.html" },
+          { "name": "Kids", "link": "kids.html" }
         ]
-      }
-    },
-    "scripts": {
-      "headerDynamics": { "src": "./assets/src/scripts/headerDynamics.js" },
-      "burguerMenu": { "src": "./assets/src/scripts/burguerMenu.js" },
-      "smoothScroll": { "src": "./assets/src/scripts/smoothScroll.js" },
-      "categoriesDynamics": { "src": "./assets/src/scripts/categoriesDynamics.js" },
-      "reviewsDynamics": { "src": "./assets/src/scripts/reviewsDynamics.js" },
-      "blogs": { "src": "./assets/src/scripts/blogs.js" },
-      "posts": { "src": "./assets/src/scripts/posts.js" },
-      "contactUs": { "src": "./assets/src/scripts/contactUs.js" },
-      "book": { "src": "./assets/src/scripts/book.js" },
-      "chatBot": { "src": "./assets/src/scripts/chatBot.js" },
-      "cart": { "src": "./assets/src/scripts/cart.js" },
-      "product": { "src": "./assets/src/scripts/product.js" },
-      "renderProductsPerCategory": { "src": "./assets/src/scripts/renderProductsPerCategory.js" },
-      "login": { "src": "./assets/src/scripts/login.js" },
-      "api": { "src": "./assets/src/scripts/api/api.js" }
+      },
+      { "name": "Blogs", "link": "blogs.html" },
+      { "name": "Contact Us", "link": "contact.html" }
+    ],
+    "contactButton": {
+      "name": "Contact Us",
+      "link": "contact.html"
     }
+  },
+  "footer": {
+    "footerInfo": {
+      "address": "Circunvalación Oriente 1141 Col. Ciudad Granja",
+      "email": "ember.flipflops@gmail.com",
+      "phone": "+521 33 25 93 55 35",
+      "currentYear": "2025",
+      "companyName": "Ember | Flip Flops"
+    },
+    "footerLinks": {
+      "social": [
+        { "url": "#", "iconClass": "fab fa-facebook" },
+        { "url": "#", "iconClass": "fab fa-instagram" },
+        { "url": "#", "iconClass": "fab fa-whatsapp" },
+        { "url": "#", "iconClass": "fab fa-twitter" },
+        { "url": "#", "iconClass": "fab fa-linkedin" }
+      ],
+      "quickLinks": [
+        { "href": "#", "text": "Privacy Policy" },
+        { "href": "#", "text": "Terms of Service" },
+        { "href": "#", "text": "FAQs" }
+      ]
+    }
+  },
+  "scripts": {
+    "headerDynamics": { "src": "./assets/src/scripts/headerDynamics.js" },
+    "burguerMenu": { "src": "./assets/src/scripts/burguerMenu.js" },
+    "smoothScroll": { "src": "./assets/src/scripts/smoothScroll.js" },
+    "categoriesDynamics": {
+      "src": "./assets/src/scripts/categoriesDynamics.js"
+    },
+    "reviewsDynamics": { "src": "./assets/src/scripts/reviewsDynamics.js" },
+    "blogs": { "src": "./assets/src/scripts/blogs.js" },
+    "posts": { "src": "./assets/src/scripts/posts.js" },
+    "contactUs": { "src": "./assets/src/scripts/contactUs.js" },
+    "book": { "src": "./assets/src/scripts/book.js" },
+    "chatBot": { "src": "./assets/src/scripts/chatBot.js" },
+    "cart": { "src": "./assets/src/scripts/cart.js" },
+    "order": { "src": "./assets/src/scripts/order.js" },
+    "product": { "src": "./assets/src/scripts/product.js" },
+    "renderProductsPerCategory": {
+    "src": "./assets/src/scripts/renderProductsPerCategory.js"
+    },
+    "login": { "src": "./assets/src/scripts/login.js" },
+    "api": { "src": "./assets/src/scripts/api/api.js" }
+  }
 }
-  

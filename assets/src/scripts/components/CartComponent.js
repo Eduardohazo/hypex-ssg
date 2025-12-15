@@ -12,7 +12,7 @@ const CartComponent = (function () {
   Constructor.prototype.render = function () {
     if (!this.el) return;
     this.el.innerHTML = this.template;
-    // Mount and clean
+    // Mount 
     this.mount();
   };
 
@@ -23,6 +23,7 @@ const CartComponent = (function () {
 
     const cartList = root.querySelector("#cartList");
     const cartTotal = root.querySelector("#cartTotal");
+    const orderLink = root.querySelector("#orderLink");
     const counter = document.getElementById("floatingCartCount");
 
     function updateCounter(cart) {
@@ -47,7 +48,6 @@ const CartComponent = (function () {
         let total = 0;
 
         for (const item of cart) {
-
           const itemId = item.id;
           const product = await cartStore.loadProduct(itemId);
 
@@ -68,6 +68,8 @@ const CartComponent = (function () {
         cartList.appendChild(fragment);
 
         cartTotal.textContent = "$" + total;
+        orderLink.href = "./order.html";
+        orderLink.textContent = "Order";
       } catch (err) {}
     }
 

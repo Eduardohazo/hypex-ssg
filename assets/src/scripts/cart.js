@@ -17,6 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="cart__summary-label">Total:</p>
           <p class="cart__summary-total" id="cartTotal">$0</p>
         </div>
+
+        <button class="cart__order-btn">
+          <a class="cart__order-link" id="orderLink"></a>
+        </button>
       </div>
     </section>
     `,

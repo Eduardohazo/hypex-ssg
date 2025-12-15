@@ -5,6 +5,10 @@ class RenderProductsPerCategoryStore {
   constructor() {
     this.products = null;
     this.category = null;
+    // Store events
+    this.events = {
+      cartChanged: [],
+    };
   }
 
   async load(category) {

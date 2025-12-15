@@ -10,7 +10,7 @@ export default function layoutProduct() {
   `;
 
   return renderPage({
-    title: "Product | " + pageData.title,
+    title: pageData.title,
     body,
     page: "product"
   });
