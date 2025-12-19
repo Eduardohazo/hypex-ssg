@@ -67,11 +67,15 @@
     "chatBot": { "src": "./assets/src/scripts/chatBot.js" },
     "cart": { "src": "./assets/src/scripts/cart.js" },
     "order": { "src": "./assets/src/scripts/order.js" },
+    "paymentMethod": { "src": "./assets/src/scripts/paymentMethod.js" },
+    "contactInfo": { "src": "./assets/src/scripts/contactInfo.js" },
+    "shippingInfo": { "src": "./assets/src/scripts/shippingInfo.js" },
     "product": { "src": "./assets/src/scripts/product.js" },
     "renderProductsPerCategory": {
     "src": "./assets/src/scripts/renderProductsPerCategory.js"
     },
     "login": { "src": "./assets/src/scripts/login.js" },
-    "api": { "src": "./assets/src/scripts/api/api.js" }
+    "api": { "src": "./assets/src/scripts/api/api.js" },
+    "error": { "src": "./assets/src/scripts/error.js" }
   }
 }

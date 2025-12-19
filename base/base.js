@@ -1,6 +1,4 @@
-// base/base.js
 import fs from "fs";
-
 
 export function renderPage({ title, body, page }) {
   // Cargar base.json
@@ -20,11 +18,12 @@ export function renderPage({ title, body, page }) {
         // "chatBotScript",
         "book",
         "api",
+        "error",
       ];
       break;
 
     case "about":
-      scriptsToLoad = ["headerDynamics", "burguerMenu", "api"];
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "api", "error"];
       break;
 
     case "women":
@@ -36,15 +35,23 @@ export function renderPage({ title, body, page }) {
         "categoriesDynamics",
         "renderProductsPerCategory",
         "api",
+        "error",
       ];
       break;
 
     case "login":
-      scriptsToLoad = ["headerDynamics", "burguerMenu", "login", "cart", "api"];
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "login",
+        "cart",
+        "api",
+        "error",
+      ];
       break;
 
     case "contact":
-      scriptsToLoad = ["headerDynamics", "burguerMenu", "contactUs"];
+      scriptsToLoad = ["headerDynamics", "burguerMenu", "contactUs", "error"];
       break;
 
     case "product":
@@ -55,6 +62,7 @@ export function renderPage({ title, body, page }) {
         "api",
         "cart",
         "product",
+        "error",
       ];
       break;
 
@@ -64,7 +72,8 @@ export function renderPage({ title, body, page }) {
         "categoriesDynamics",
         "burguerMenu",
         "api",
-        "cart"
+        "cart",
+        "error",
       ];
       break;
 
@@ -75,10 +84,50 @@ export function renderPage({ title, body, page }) {
         "burguerMenu",
         "api",
         "cart",
-        "order"
+        "order",
+        "error",
       ];
       break;
-    
+
+    case "contactInfo":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart",
+        "order",
+        "contactInfo",
+        "error",
+      ];
+      break;
+
+    case "shippingInfo":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart",
+        "order",
+        "shippingInfo",
+        "error",
+      ];
+      break;
+
+    case "paymentMethod":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart",
+        "order",
+        "paymentMethod",
+        "error",
+      ];
+      break;
+
     case "blogs":
       scriptsToLoad = [
         "headerDynamics",
@@ -86,6 +135,7 @@ export function renderPage({ title, body, page }) {
         "blogs",
         "cart",
         "api",
+        "error",
       ];
       break;
 
@@ -96,11 +146,17 @@ export function renderPage({ title, body, page }) {
         "posts",
         "cart",
         "api",
+        "error",
       ];
       break;
 
     default:
-      scriptsToLoad = ["headerDynamics", "burguerMenu", "smoothScroll"];
+      scriptsToLoad = [
+        "headerDynamics",
+        "burguerMenu",
+        "smoothScroll",
+        "error",
+      ];
   }
 
   let scriptsHTML = "";
@@ -315,6 +371,10 @@ export function renderPage({ title, body, page }) {
   ${header}
 
   <main>
+    <!-- GLOBAL UI -->
+    <div id="error-wrapper"></div>
+
+    <!-- PAGE UI -->
     ${body}
   </main>
 

@@ -16,6 +16,9 @@ import layoutKids from "./templates/layout_kids.js";
 import layoutLogin from "./templates/layout_login.js";
 import layoutCart from "./templates/layout_cart.js";
 import layoutOrder from "./templates/layout_order.js";
+import layoutPaymentMethod from "./templates/layout_payment_method.js";
+import layoutContactInfo from "./templates/layout_contact_info.js";
+import layoutShippingInfo from "./templates/layout_shipping_info.js";
 import layoutProduct from "./templates/layout_product.js";
 
 // Resolve __dirname in ES modules
@@ -39,6 +42,9 @@ function buildStaticPages() {
   fs.writeFileSync(path.join(distDir, "cart.html"), layoutCart());
   fs.writeFileSync(path.join(distDir, "product.html"), layoutProduct());
   fs.writeFileSync(path.join(distDir, "order.html"), layoutOrder());
+  fs.writeFileSync(path.join(distDir, "payment-method.html"), layoutPaymentMethod());
+  fs.writeFileSync(path.join(distDir, "contact-info.html"), layoutContactInfo());
+  fs.writeFileSync(path.join(distDir, "shipping-info.html"), layoutShippingInfo());
   console.log("Static pages built successfully!");
 }
 
@@ -127,3 +133,6 @@ async function buildBlog() {
 // Run everything
 buildStaticPages();
 await buildBlog();
+
+
+
