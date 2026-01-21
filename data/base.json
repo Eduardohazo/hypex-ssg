@@ -76,6 +76,8 @@
     },
     "login": { "src": "./assets/src/scripts/login.js" },
     "api": { "src": "./assets/src/scripts/api/api.js" },
-    "error": { "src": "./assets/src/scripts/error.js" }
+    "error": { "src": "./assets/src/scripts/error.js" },
+    "thankyouPage": { "src": "./assets/src/scripts/thankyouPage.js" },
+    "stripe": { "src": "./assets/src/scripts/stripe.js" }
   }
 }

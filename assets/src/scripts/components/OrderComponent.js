@@ -32,19 +32,55 @@ const OrderComponent = (function () {
     }
 
     // Events
-    function handleClick(e) {
-      console.log("EVENT DELEGATION!");
-      // const btn = e.target.closest("button");
-      // if (!btn) return;
+    async function handleClick(e) {
+      const btnLink = e.target.closest("[data-action]");
+      if (!btnLink) return;
+
+      const cart = cartStore.getState();
+
+      // map to promises
+      const promises = cart.map((item) => cartStore.loadProduct(item.id));
+
+      // wait for all promises
+      const cartProducts = await Promise.all(promises);
+      const cartItems = cartProducts.map((product) => {
+        const item = cart.find((i) => i.id === product.id_product); // o product.id según tu API
+        return {
+          productId: product.id_product,
+          qty: item ? item.qty : 0,
+          price: product.price,
+        };
+      });
+
+      orderStore.dispatch({
+        type:
+          btnLink.dataset.action === "create-pending-order"
+            ? "CREATE_ORDER"
+            : "REMOVE_ORDER",
+        payload: {
+          id_order: `ORD-${Date.now()}`,
+          status:
+            btnLink.dataset.action === "create-pending-order"
+              ? "CREATED"
+              : "CANCELED",
+          // 1 minut
+          expiresAt: new Date(Date.now() + 1 * 60 * 1000).toISOString(),
+          // 20 minutes
+          // expiresAt: new Date(Date.now() + 20 * 60 * 1000).toISOString(),
+          items: cartItems,
+        },
+      });
     }
 
     async function renderOrder(cart) {
       try {
+        cart = cart ?? cartStore.getState();
         const fragment = document.createDocumentFragment();
         let total = 0;
 
         for (const [index, item] of cart.entries()) {
           const itemId = item.id;
+
           const product = await cartStore.loadProduct(itemId);
 
           const tr = document.createElement("tr");
@@ -54,8 +90,12 @@ const OrderComponent = (function () {
             <td class="order__data" data-label="Product">${product.title}</td>
             <td class="order__data" data-label="Quantity">${item.qty}</td>
             <td class="order__data" data-label="Price">$${product.price}</td>
-            <td class="order__data" data-label="Total">$${product.price * item.qty}</td>
-            <td class="order__data" data-label="Status">Pending...</td>
+            <td class="order__data" data-label="Total">$${
+              product.price * item.qty
+            }</td>
+            <td class="order__data" data-label="Status">${
+              orderStore.getState()?.status ?? "----"
+            }</td>
           `;
 
           fragment.appendChild(tr);
@@ -63,18 +103,17 @@ const OrderComponent = (function () {
         }
 
         orderTableBody.innerHTML = "";
-        console.log(fragment);
         orderTableBody.appendChild(fragment);
 
-        orderGrandTotal.textContent = "$" + total;
+        orderGrandTotal.textContent = "$" + total.toFixed(2);
       } catch (err) {}
     }
 
-    // Event delegation (una sola vez)
+    // Event delegation
     root.addEventListener("click", handleClick);
 
     // Subscribe
-    cartStore.on("cartChanged", renderOrder);
+    orderStore.on("createdOrder", renderOrder);
     cartStore.on("cartChanged", updateCounter);
 
     // Initial render updates

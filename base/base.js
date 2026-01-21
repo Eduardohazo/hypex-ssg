@@ -86,6 +86,7 @@ export function renderPage({ title, body, page }) {
         "cart",
         "order",
         "error",
+        // "stripe"
       ];
       break;
 
@@ -124,6 +125,19 @@ export function renderPage({ title, body, page }) {
         "cart",
         "order",
         "paymentMethod",
+        "error",
+      ];
+      break;
+
+    case "thankyouPage":
+      scriptsToLoad = [
+        "headerDynamics",
+        "categoriesDynamics",
+        "burguerMenu",
+        "api",
+        "cart",
+        "order",
+        "thankyouPage",
         "error",
       ];
       break;
@@ -383,3 +397,6 @@ export function renderPage({ title, body, page }) {
 </body>
 </html>`;
 }
+
+//  TODO: Add this above ${scriptsHTML} when implementing payments
+  // <script src="https://js.stripe.com/v3/"></script>

@@ -3,11 +3,7 @@ import { isValidProduct } from "../validators/productValidator.js";
 
 class ProductStore {
   constructor() {
-    this.product = null;
-    // Store events
-    this.events = {
-      cartChanged: [],
-    };
+    this.product = null;    
   }
 
   async load(productId) {

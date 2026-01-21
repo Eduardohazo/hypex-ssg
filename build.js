@@ -20,6 +20,7 @@ import layoutPaymentMethod from "./templates/layout_payment_method.js";
 import layoutContactInfo from "./templates/layout_contact_info.js";
 import layoutShippingInfo from "./templates/layout_shipping_info.js";
 import layoutProduct from "./templates/layout_product.js";
+import layoutThankyouPage from "./templates/layout_thankyou_page.js";
 
 // Resolve __dirname in ES modules
 const __filename = fileURLToPath(import.meta.url);
@@ -45,6 +46,7 @@ function buildStaticPages() {
   fs.writeFileSync(path.join(distDir, "payment-method.html"), layoutPaymentMethod());
   fs.writeFileSync(path.join(distDir, "contact-info.html"), layoutContactInfo());
   fs.writeFileSync(path.join(distDir, "shipping-info.html"), layoutShippingInfo());
+  fs.writeFileSync(path.join(distDir, "thankyou-page.html"), layoutThankyouPage());
   console.log("Static pages built successfully!");
 }
 

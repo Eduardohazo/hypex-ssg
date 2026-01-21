@@ -67,9 +67,9 @@ const CartComponent = (function () {
         cartList.innerHTML = "";
         cartList.appendChild(fragment);
 
-        cartTotal.textContent = "$" + total;
-        orderLink.href = "./order.html";
-        orderLink.textContent = "Order";
+        cartTotal.textContent = "$" + total.toFixed(2);
+        orderLink.href = "./contact-info.html";
+        orderLink.textContent = "checkout";
       } catch (err) {}
     }
 

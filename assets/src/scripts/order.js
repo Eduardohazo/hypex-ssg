@@ -31,13 +31,13 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="order__summary-total" id="orderGrandTotal">$0</p>
         </div>
       </div>
+
+      <button class="order__btn">
+        <div class="order__link" id="create-order-link" data-action="create-pending-order">Create Order</div>
+      </button>
     </section>      
     `,
   }).render();
 });
 
-// // TODO: PROVITIONAL CREATING ORDERS - remove later...
-//     const co = document.getElementById("co");
-//     co.addEventListener("click", () => {
-//       this.co();
-//     });
+

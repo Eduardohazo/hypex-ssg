@@ -1,6 +1,6 @@
 import { getProduct } from "../api/api.js";
 import { isValidProduct } from "../validators/productValidator.js";
-
+import orderStore from "./orderStore.js";
 
 class CartStore {
   constructor() {
@@ -12,10 +12,42 @@ class CartStore {
     };
   }
 
-  // Storing state on Store from Local Storage
-  load() {
-    const data = localStorage.getItem("cart");
-    return data ? JSON.parse(data) : [];
+  // Buisness logic
+  addToCart(payload) {
+    if (orderStore.order) orderStore.dispatch({ type: "REMOVE_ORDER", payload: null });
+
+    const item = this.cart.find((p) => {
+      return p.id === payload.id_product;
+    });
+
+    if (item) item.qty++;
+    else this.cart.push({ id: payload.id_product, qty: 1 });
+
+    this.save();
+    this.emit("cartChanged");
+  }
+
+  removeFromCart(payload) {
+    if (orderStore.order) orderStore.dispatch({ type: "REMOVE_ORDER", payload: null });
+
+    const item = this.cart.find((p) => {
+      return p.id === payload.id_product;
+    });
+
+    if (!item) return;
+
+    item.qty--;
+    if (item.qty <= 0) {
+      this.cart = this.cart.filter((p) => p.id !== payload.id_product);
+    }
+
+    this.save();
+    this.emit("cartChanged");
+  }
+
+  // TODO: Is this a getter?
+  totalQty() {
+    return this.cart.reduce((sum, item) => sum + item.qty, 0);
   }
 
   // Storing state on Store from Local Storage
@@ -35,6 +67,24 @@ class CartStore {
     return product;
   }
 
+  // Emit / Notify
+  emit(eventName) {
+    this.events[eventName].forEach((listener) => {
+      listener(this.cart);
+    });
+  }
+
+  // Storing state on Store from Local Storage
+  load() {
+    const data = localStorage.getItem("cart");
+    return data ? JSON.parse(data) : [];
+  }
+
+  // TODO: Is this a getter?
+  getState() {
+    return this.cart;
+  }
+
   // Storing state on Local Storage
   save() {
     localStorage.setItem("cart", JSON.stringify(this.cart));
@@ -51,15 +101,10 @@ class CartStore {
     // };
   }
 
-  // Emit / Notify
-  emit(eventName) {
-    this.events[eventName].forEach((listener) => {
-      listener(this.cart);
-    });
-  }
-
   // Dispatch (Actions)
   dispatch(action) {
+    orderStore.order ?? orderStore.dispatch({ type: "REMOVE_ORDER", payload: orderStore.order });
+
     switch (action.type) {
       case "ADD_TO_CART":
         this.addToCart(action.payload);
@@ -69,44 +114,6 @@ class CartStore {
         this.removeFromCart(action.payload);
         break;
     }
-  }
-
-  // Buisness logic
-  addToCart(payload) {
-    const item = this.cart.find((p) => {
-      return p.id === payload.id_product;
-    });
-
-    if (item) item.qty++;
-    else this.cart.push({ id: payload.id_product, qty: 1 });
-
-    this.save();
-    this.emit("cartChanged");
-  }
-
-  removeFromCart(payload) {
-    const item = this.cart.find((p) => {
-      return p.id === payload.id_product;
-    });
-
-    if (!item) return;
-
-    item.qty--;
-    if (item.qty <= 0) {
-      this.cart = this.cart.filter((p) => p.id !== payload.id_product);
-    }
-
-    this.save();
-    this.emit("cartChanged");
-  }
-
-  // TODO: Is this a getter?
-  getState() {
-    return this.cart;
-  }
-  // TODO: Is this a getter?
-  totalQty() {
-    return this.cart.reduce((sum, item) => sum + item.qty, 0);
   }
 }
 

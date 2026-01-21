@@ -82,26 +82,37 @@ export async function login(email, password) {
   }
 }
 
-export async function createOrder() {
-  const order = {
-    id_order: `ORD-${Date.now()}`,
-    status: "CREATED",
-    expiresAt: new Date(
-      Date.now() + 20 * 60 * 1000
-    ).toISOString(),
-    items: [
-      { productId: "77777777777777", qty: 4, price: 59.99 },
-    ],
-  };
+// Create order
+export async function createOrder(order) {
+  try {
+    const res = await fetch("http://localhost:3000/api/order/create-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(order),
+    });
 
-  fetch("http://localhost:3000/api/order/create-order", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(order),
-  })
-    .then((res) => res.json())
-    .then((data) => console.log(data))
-    .catch((err) => console.error("Error:", err));
+    // Validating status
+    if (!res.ok) {
+      const errorObject = await res.json() || "Error creating new order";
+
+      throw errorObject;
+    }
+
+    const data = await res.json();
+
+    return data;
+  } catch (err) {
+    throw err;
+  }
 }
+
+
+
+
+
+
+
+
+
